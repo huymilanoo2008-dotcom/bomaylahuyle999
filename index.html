@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XSMB AI Predictor - Hệ Thống Dự Đoán & Phân Tích Xổ Số Miền Bắc</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="stars-container"></div>
+    
+    <header>
+        <div class="logo">
+            <i class="fa-solid fa-brain-circuit glow-icon"></i>
+            <div>
+                <h1>XSMB <span>AI PREDICTOR</span></h1>
+                <p>Hệ Thống Phân Tích Kỹ Thuật & Dự Đoán Xổ Số Miền Bắc</p>
+            </div>
+        </div>
+        <div class="system-status">
+            <span class="status-dot online"></span>
+            <span class="status-text">Cập nhật: Trực tuyến</span>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <!-- TOP SECTION: LIVE BOARD & COUNTDOWN -->
+        <section class="top-row">
+            <!-- Lottery Result Board -->
+            <div class="glass-card result-board-card">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-star gold"></i> Bảng Kết Quả Kỳ Quay <span id="board-date">--/--/----</span></h2>
+                    <div class="board-controls">
+                        <input type="date" id="date-picker" class="custom-date-picker">
+                        <button id="btn-fetch-live" class="btn-secondary" title="Kiểm tra kết quả mới nhất">
+                            <i class="fa-solid fa-rotate"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="lottery-grid" id="lottery-table">
+                    <!-- Row Đặc Biệt -->
+                    <div class="grid-row row-special">
+                        <div class="prize-name">Đặc Biệt</div>
+                        <div class="prize-values font-special" id="prize-special">
+                            <span class="digit-box" data-pos="0">-</span>
+                            <span class="digit-box" data-pos="1">-</span>
+                            <span class="digit-box" data-pos="2">-</span>
+                            <span class="digit-box" data-pos="3">-</span>
+                            <span class="digit-box" data-pos="4">-</span>
+                        </div>
+                    </div>
+                    <!-- Row Giải Nhất -->
+                    <div class="grid-row">
+                        <div class="prize-name">Giải Nhất</div>
+                        <div class="prize-values font-g1" id="prize-1">
+                            <span class="digit-box" data-pos="5">-</span>
+                            <span class="digit-box" data-pos="6">-</span>
+                            <span class="digit-box" data-pos="7">-</span>
+                            <span class="digit-box" data-pos="8">-</span>
+                            <span class="digit-box" data-pos="9">-</span>
+                        </div>
+                    </div>
+                    <!-- Row Giải Nhì -->
+                    <div class="grid-row">
+                        <div class="prize-name">Giải Nhì</div>
+                        <div class="prize-values font-g2-g3" id="prize-2">
+                            <div class="val-group">
+                                <span class="digit-box" data-pos="10">-</span><span class="digit-box" data-pos="11">-</span><span class="digit-box" data-pos="12">-</span><span class="digit-box" data-pos="13">-</span><span class="digit-box" data-pos="14">-</span>
+                            </div>
+                            <div class="val-group">
+                                <span class="digit-box" data-pos="15">-</span><span class="digit-box" data-pos="16">-</span><span class="digit-box" data-pos="17">-</span><span class="digit-box" data-pos="18">-</span><span class="digit-box" data-pos="19">-</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Row Giải Ba -->
+                    <div class="grid-row tall-row">
+                        <div class="prize-name">Giải Ba</div>
+                        <div class="prize-values font-g2-g3 multiline" id="prize-3">
+                            <div class="val-row">
+                                <div class="val-group">
+                                    <span class="digit-box" data-pos="20">-</span><span class="digit-box" data-pos="21">-</span><span class="digit-box" data-pos="22">-</span><span class="digit-box" data-pos="23">-</span><span class="digit-box" data-pos="24">-</span>
+                                </div>
+                                <div class="val-group">
+                                    <span class="digit-box" data-pos="25">-</span><span class="digit-box" data-pos="26">-</span><span class="digit-box" data-pos="27">-</span><span class="digit-box" data-pos="28">-</span><span class="digit-box" data-pos="29">-</span>
+                                </div>
+                                <div class="val-group">
+                                    <span class="digit-box" data-pos="30">-</span><span class="digit-box" data-pos="31">-</span><span class="digit-box" data-pos="32">-</span><span class="digit-box" data-pos="33">-</span><span class="digit-box" data-pos="34">-</span>
+                                </div>
+                            </div>
+                            <div class="val-row">
+                                <div class="val-group">
+                                    <span class="digit-box" data-pos="35">-</span><span class="digit-box" data-pos="36">-</span><span class="digit-box" data-pos="37">-</span><span class="digit-box" data-pos="38">-</span><span class="digit-box" data-pos="39">-</span>
+                                </div>
+                                <div class="val-group">
+                                    <span class="digit-box" data-pos="40">-</span><span class="digit-box" data-pos="41">-</span><span class="digit-box" data-pos="42">-</span><span class="digit-box" data-pos="43">-</span><span class="digit-box" data-pos="44">-</span>
+                                </div>
+                                <div class="val-group">
+                                    <span class="digit-box" data-pos="45">-</span><span class="digit-box" data-pos="46">-</span><span class="digit-box" data-pos="47">-</span><span class="digit-box" data-pos="48">-</span><span class="digit-box" data-pos="49">-</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Row Giải Tư -->
+                    <div class="grid-row">
+                        <div class="prize-name">Giải Tư</div>
+                        <div class="prize-values" id="prize-4">
+                            <div class="val-group">
+                                <span class="digit-box" data-pos="50">-</span><span class="digit-box" data-pos="51">-</span><span class="digit-box" data-pos="52">-</span><span class="digit-box" data-pos="53">-</span>
+                            </div>
+                            <div class="val-group">
+                                <span class="digit-box" data-pos="54">-</span><span class="digit-box" data-pos="55">-</span><span class="digit-box" data-pos="56">-</span><span class="digit-box" data-pos="57">-</span>
+                            </div>
+                            <div class="val-group">
+                                <span class="digit-box" data-pos="58">-</span><span class="digit-box" data-pos="59">-</span><span class="digit-box" data-pos="60">-</span><span class="digit-box" data-pos="61">-</span>
+                            </div>
+                            <div class="val-group">
+                                <span class="digit-box" data-pos="62">-</span><span class="digit-box" data-pos="63">-</span><span class="digit-box" data-pos="64">-</span><span class="digit-box" data-pos="65">-</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Row Giải Năm -->
+                    <div class="grid-row tall-row">
+                        <div class="prize-name">Giải Năm</div>
+                        <div class="prize-values multiline" id="prize-5">
+                            <div class="val-row">
+                                <div class="val-group">
+                                    <span class="digit-box" data-pos="66">-</span><span class="digit-box" data-pos="67">-</span><span class="digit-box" data-pos="68">-</span><span class="digit-box" data-pos="69">-</span>
+                                </div>
+                                <div class="val-group">
+                                    <span class="digit-box" data-pos="70">-</span><span class="digit-box" data-pos="71">-</span><span class="digit-box" data-pos="72">-</span><span class="digit-box" data-pos="73">-</span>
+                                </div>
+                                <div class="val-group">
+                                    <span class="digit-box" data-pos="74">-</span><span class="digit-box" data-pos="75">-</span><span class="digit-box" data-pos="76">-</span><span class="digit-box" data-pos="77">-</span>
+                                </div>
+                            </div>
+                            <div class="val-row">
+                                <div class="val-group">
+                                    <span class="digit-box" data-pos="78">-</span><span class="digit-box" data-pos="79">-</span><span class="digit-box" data-pos="80">-</span><span class="digit-box" data-pos="81">-</span>
+                                </div>
+                                <div class="val-group">
+                                    <span class="digit-box" data-pos="82">-</span><span class="digit-box" data-pos="83">-</span><span class="digit-box" data-pos="84">-</span><span class="digit-box" data-pos="85">-</span>
+                                </div>
+                                <div class="val-group">
+                                    <span class="digit-box" data-pos="86">-</span><span class="digit-box" data-pos="87">-</span><span class="digit-box" data-pos="88">-</span><span class="digit-box" data-pos="89">-</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Row Giải Sáu -->
+                    <div class="grid-row">
+                        <div class="prize-name">Giải Sáu</div>
+                        <div class="prize-values" id="prize-6">
+                            <div class="val-group">
+                                <span class="digit-box" data-pos="90">-</span><span class="digit-box" data-pos="91">-</span><span class="digit-box" data-pos="92">-</span>
+                            </div>
+                            <div class="val-group">
+                                <span class="digit-box" data-pos="93">-</span><span class="digit-box" data-pos="94">-</span><span class="digit-box" data-pos="95">-</span>
+                            </div>
+                            <div class="val-group">
+                                <span class="digit-box" data-pos="96">-</span><span class="digit-box" data-pos="97">-</span><span class="digit-box" data-pos="98">-</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Row Giải Bảy -->
+                    <div class="grid-row">
+                        <div class="prize-name">Giải Bảy</div>
+                        <div class="prize-values font-g7" id="prize-7">
+                            <div class="val-group">
+                                <span class="digit-box" data-pos="99">-</span><span class="digit-box" data-pos="100">-</span>
+                            </div>
+                            <div class="val-group">
+                                <span class="digit-box" data-pos="101">-</span><span class="digit-box" data-pos="102">-</span>
+                            </div>
+                            <div class="val-group">
+                                <span class="digit-box" data-pos="103">-</span><span class="digit-box" data-pos="104">-</span>
+                            </div>
+                            <div class="val-group">
+                                <span class="digit-box" data-pos="105">-</span><span class="digit-box" data-pos="106">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Countdown card -->
+            <div class="glass-card countdown-card">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-clock neon-blue"></i> Đếm Ngược Kỳ Quay Tiếp Theo</h2>
+                </div>
+                <div class="countdown-body">
+                    <div class="next-draw-date-display">
+                        Kỳ tiếp theo: <span id="next-draw-date">--/--/---- lúc 18:15</span>
+                    </div>
+                    <div class="timer-grid">
+                        <div class="timer-box">
+                            <span id="time-hours">00</span>
+                            <p>Giờ</p>
+                        </div>
+                        <div class="timer-colon">:</div>
+                        <div class="timer-box">
+                            <span id="time-mins">00</span>
+                            <p>Phút</p>
+                        </div>
+                        <div class="timer-colon">:</div>
+                        <div class="timer-box">
+                            <span id="time-secs">00</span>
+                            <p>Giây</p>
+                        </div>
+                    </div>
+                    <div class="disclaimer-mini">
+                        * Kết quả được mở thưởng trực tiếp hàng ngày từ 18:15 đến 18:30.
+                    </div>
+                </div>
+                
+                <!-- Quick stats summary widget -->
+                <div class="quick-stats-widget">
+                    <h3><i class="fa-solid fa-chart-line"></i> Chỉ Số Chu Kỳ Nhanh</h3>
+                    <div class="stat-widget-grid">
+                        <div class="widget-stat-box">
+                            <span id="stat-max-gan-num">--</span>
+                            <p>Gan Nhất (<span id="stat-max-gan-days">0</span> ngày)</p>
+                        </div>
+                        <div class="widget-stat-box">
+                            <span id="stat-hot-num">--</span>
+                            <p>Lô Về Nhiều (30 ngày)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MIDDLE SECTION: CONTROLS & PREDICTIONS -->
+        <section class="prediction-section">
+            <!-- Weights Controls -->
+            <div class="glass-card controls-card">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-sliders gold"></i> Tùy Chỉnh Trọng Số AI</h2>
+                    <button id="btn-reset-sliders" class="btn-icon" title="Reset về mặc định">
+                        <i class="fa-solid fa-arrow-rotate-left"></i>
+                    </button>
+                </div>
+                
+                <div class="sliders-list">
+                    <div class="slider-group">
+                        <div class="slider-label">
+                            <span><i class="fa-solid fa-snowflake symbol-cold"></i> Lô Gan (Số vắng lâu ngày)</span>
+                            <span id="val-w-gan" class="weight-val">25%</span>
+                        </div>
+                        <input type="range" id="slider-w-gan" min="0" max="100" value="25" class="custom-slider">
+                        <p class="slider-desc">Ưu tiên các con số chưa xuất hiện trong nhiều kỳ (có xu hướng rơi bù).</p>
+                    </div>
+
+                    <div class="slider-group">
+                        <div class="slider-label">
+                            <span><i class="fa-solid fa-fire symbol-hot"></i> Tần Suất Lô (Số ra nhiều)</span>
+                            <span id="val-w-hot" class="weight-val">25%</span>
+                        </div>
+                        <input type="range" id="slider-w-hot" min="0" max="100" value="25" class="custom-slider">
+                        <p class="slider-desc">Ưu tiên các con số có tần suất xuất hiện liên tục trong 30 kỳ qua.</p>
+                    </div>
+
+                    <div class="slider-group">
+                        <div class="slider-label">
+                            <span><i class="fa-solid fa-calendar-day symbol-day"></i> Bạc Nhớ Thứ (Điểm tuần)</span>
+                            <span id="val-w-day" class="weight-val">25%</span>
+                        </div>
+                        <input type="range" id="slider-w-day" min="0" max="100" value="25" class="custom-slider">
+                        <p class="slider-desc">Phân tích tần suất và lịch sử lặp lại cụ thể cho thứ tiếp theo trong tuần.</p>
+                    </div>
+
+                    <div class="slider-group">
+                        <div class="slider-label">
+                            <span><i class="fa-solid fa-diagram-project symbol-transition"></i> Chuỗi Markov (Nhịp rơi lại)</span>
+                            <span id="val-w-transition" class="weight-val">25%</span>
+                        </div>
+                        <input type="range" id="slider-w-transition" min="0" max="100" value="25" class="custom-slider">
+                        <p class="slider-desc">Tính ma trận chuyển tiếp xác suất dựa trên bộ 27 số đã nổ của kỳ quay trước.</p>
+                    </div>
+                </div>
+
+                <button id="btn-predict" class="btn-primary">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> PHÂN TÍCH & DỰ ĐOÁN NGAY
+                </button>
+            </div>
+
+            <!-- Prediction Results -->
+            <div class="glass-card predictions-card">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-microchip neon-green"></i> Kết Quả Dự Đoán Từ AI</h2>
+                    <span class="prediction-date-badge" id="predict-for-date">Kỳ quay kế tiếp</span>
+                </div>
+                
+                <div class="predict-placeholder" id="predict-loading">
+                    <div class="scan-animation">
+                        <i class="fa-solid fa-robot"></i>
+                        <div class="laser"></div>
+                    </div>
+                    <p class="loading-status">Đang phân tích cơ sở dữ liệu lịch sử...</p>
+                </div>
+
+                <div class="predict-results-content hidden" id="predict-results">
+                    <!-- Loto predictions -->
+                    <div class="result-block">
+                        <div class="block-title">
+                            <span><i class="fa-solid fa-cubes text-cyan"></i> DÀN LÔ TÔ ĐỀ XUẤT (Bạch Thủ & Song Thủ)</span>
+                        </div>
+                        <div class="predicted-numbers-grid" id="loto-predictions-container">
+                            <!-- JS inserted -->
+                        </div>
+                    </div>
+
+                    <!-- Special prize (Đề) predictions -->
+                    <div class="result-block">
+                        <div class="block-title">
+                            <span><i class="fa-solid fa-crown text-gold"></i> DỰ ĐOÁN ĐẶC BIỆT (ĐỀ ĐẦU ĐUÔI)</span>
+                        </div>
+                        <div class="predicted-numbers-grid" id="special-predictions-container">
+                            <!-- JS inserted -->
+                        </div>
+                    </div>
+
+                    <div class="alert-info-box">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <p>Các con số được tổng hợp dựa trên phân tích toán học xác suất. Hãy coi đây là tài liệu tham khảo giải trí và chơi có trách nhiệm.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BOTTOM SECTION: TABS (STATS, BRIDGE FINDER, LUCKY GENERATORS) -->
+        <section class="bottom-tabs-section">
+            <div class="tabs-container">
+                <div class="tab-buttons">
+                    <button class="tab-btn active" data-tab="tab-stats">
+                        <i class="fa-solid fa-chart-simple"></i> Thống Kê & Phân Tích
+                    </button>
+                    <button class="tab-btn" data-tab="tab-bridge">
+                        <i class="fa-solid fa-bridge"></i> Soi Cầu Bạch Thủ
+                    </button>
+                    <button class="tab-btn" data-tab="tab-dream">
+                        <i class="fa-solid fa-book-open"></i> Sổ Mơ Giải Mã
+                    </button>
+                    <button class="tab-btn" data-tab="tab-lucky">
+                        <i class="fa-solid fa-yin-yang"></i> Xin Lộc Tâm Linh
+                    </button>
+                </div>
+
+                <div class="tab-contents">
+                    <!-- 1. STATS TAB -->
+                    <div class="tab-content active" id="tab-stats">
+                        <div class="stats-subtabs">
+                            <button class="subtab-btn active" data-subtab="subtab-freq-chart">Tần Suất Xuất Hiện</button>
+                            <button class="subtab-btn" data-subtab="subtab-gan-list">Bảng Lô Gan Cực Đại</button>
+                            <button class="subtab-btn" data-subtab="subtab-headtail-chart">Thống Kê Đầu/Đuôi</button>
+                        </div>
+
+                        <div class="subtab-contents">
+                            <!-- Frequency Chart -->
+                            <div class="subtab-content active" id="subtab-freq-chart">
+                                <div class="chart-container">
+                                    <canvas id="freqChart"></canvas>
+                                </div>
+                            </div>
+                            <!-- Gan List -->
+                            <div class="subtab-content" id="subtab-gan-list">
+                                <div class="gan-tables-grid">
+                                    <div class="gan-table-card">
+                                        <h3><i class="fa-solid fa-snowflake text-blue"></i> Top 10 Lô Gan Nhất</h3>
+                                        <table class="premium-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Số</th>
+                                                    <th>Số ngày chưa về</th>
+                                                    <th>Cảnh báo (Kỳ quay)</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="loto-gan-tbody">
+                                                <!-- Dynamic content -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <div class="gan-table-card">
+                                        <h3><i class="fa-solid fa-crown text-gold"></i> Top 10 Đề Gan Nhất (Giải Đặc Biệt)</h3>
+                                        <table class="premium-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Số</th>
+                                                    <th>Số ngày chưa về</th>
+                                                    <th>Khung an toàn</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="special-gan-tbody">
+                                                <!-- Dynamic content -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Head/Tail Chart -->
+                            <div class="subtab-content" id="subtab-headtail-chart">
+                                <div class="headtail-grid">
+                                    <div class="chart-card">
+                                        <h4>Phân Bổ Thống Kê Đầu Số (0-9)</h4>
+                                        <canvas id="headChart"></canvas>
+                                    </div>
+                                    <div class="chart-card">
+                                        <h4>Phân Bổ Thống Kê Đuôi Số (0-9)</h4>
+                                        <canvas id="tailChart"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. BRIDGE FINDER TAB -->
+                    <div class="tab-content" id="tab-bridge">
+                        <div class="bridge-layout">
+                            <div class="bridge-info">
+                                <h3><i class="fa-solid fa-lightbulb gold"></i> Cầu Bạch Thủ Là Gì?</h3>
+                                <p>Cầu lô được tạo ra bằng cách kết nối 2 vị trí chữ số bất kỳ trong bảng kết quả của ngày hôm trước. Nếu ghép 2 vị trí đó tạo thành con số nổ vào ngày hôm sau liên tiếp trong 3 ngày trở lên, thì ta có một <strong>cầu chạy ổn định</strong>.</p>
+                                <p class="alert-info">Di chuột hoặc click chọn một cầu ở bảng bên dưới để <strong>hiển thị đường đi của cầu bằng đèn neon phát sáng</strong> trực tiếp trên bảng kết quả kỳ trước ở góc trên bên trái!</p>
+                            </div>
+                            
+                            <div class="bridge-list-container">
+                                <h3>Bảng Cầu Chạy Nhiều Ngày Liên Tiếp</h3>
+                                <div class="bridge-scroll-area">
+                                    <table class="premium-table" id="bridge-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Cầu ghép</th>
+                                                <th>Số ngày chạy</th>
+                                                <th>Gợi ý cặp số</th>
+                                                <th>Vị trí 1 (Giải)</th>
+                                                <th>Vị trí 2 (Giải)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="bridge-tbody">
+                                            <!-- Dynamic content -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. DREAM DICTIONARY TAB -->
+                    <div class="tab-content" id="tab-dream">
+                        <div class="dream-layout">
+                            <div class="dream-search-box">
+                                <label for="dream-input">Nhập từ khóa giấc mơ của bạn để giải mã ra số may mắn:</label>
+                                <div class="search-input-wrapper">
+                                    <input type="text" id="dream-input" placeholder="Ví dụ: nằm mơ thấy rắn cắn, mất xe máy, người chết...">
+                                    <button id="btn-search-dream" class="btn-primary"><i class="fa-solid fa-search"></i> Tra cứu</button>
+                                </div>
+                            </div>
+
+                            <div class="dream-results-wrapper">
+                                <h3>Kết Quả Tra Cứu Giải Mã Giấc Mơ</h3>
+                                <div class="dream-results-grid" id="dream-results-grid">
+                                    <div class="no-dream-placeholder">
+                                        <i class="fa-solid fa-bed"></i>
+                                        <p>Nhập giấc mơ của bạn ở trên để tìm con số Thần Tài hộ mệnh.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4. LUCKY GENERATORS TAB -->
+                    <div class="tab-content" id="tab-lucky">
+                        <div class="lucky-layout">
+                            <!-- Fortune sticks -->
+                            <div class="lucky-card stick-shaker-card">
+                                <h3><i class="fa-solid fa-yin-yang text-gold"></i> Xin Số Thần Tài (Gieo Quẻ)</h3>
+                                <p>Tập trung tinh thần, nghĩ về may mắn của bạn và bấm nút lắc quẻ để nhận số may mắn của Thần Tài hôm nay!</p>
+                                
+                                <div class="cylinder-area">
+                                    <div class="fortune-cylinder" id="cylinder-body">
+                                        <div class="cylinder-cap"></div>
+                                        <div class="stick stick-1"></div>
+                                        <div class="stick stick-2"></div>
+                                        <div class="stick stick-3"></div>
+                                        <div class="stick stick-4"></div>
+                                        <div class="stick stick-5"></div>
+                                    </div>
+                                    
+                                    <div class="dropped-stick hidden" id="dropped-stick-card">
+                                        <div class="stick-paper">
+                                            <span class="stick-label">QUẺ LỘC</span>
+                                            <span class="stick-number" id="dropped-stick-number">79</span>
+                                            <span class="stick-desc" id="dropped-stick-desc">Đại Cát Lộc</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <button id="btn-shake-sticks" class="btn-gold"><i class="fa-solid fa-hand-fist"></i> LẮC QUẺ XIN SỐ</button>
+                            </div>
+
+                            <!-- Horoscope lucky numbers -->
+                            <div class="lucky-card horoscope-card">
+                                <h3><i class="fa-solid fa-star-and-crescent text-purple"></i> Bát Quái Tử Vi</h3>
+                                <p>Điền thông tin ngày sinh để tính toán chòm sao hoàng đạo và lập quẻ dịch lý lấy số tương sinh.</p>
+                                
+                                <div class="horoscope-form">
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label>Ngày Sinh Dương Lịch</label>
+                                            <input type="date" id="horo-dob" value="2000-01-01" class="custom-date-picker">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Giới Tính</label>
+                                            <select id="horo-gender" class="custom-select">
+                                                <option value="nam">Nam</option>
+                                                <option value="nu">Nữ</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <button id="btn-calc-horo" class="btn-primary">TÍNH TOÁN QUẺ MỆNH</button>
+                                </div>
+
+                                <div class="horo-result hidden" id="horo-result-box">
+                                    <div class="zodiac-badge" id="horo-zodiac">Ma Kết</div>
+                                    <div class="horo-numbers">
+                                        <div class="horo-num-box">
+                                            <span id="horo-num-1">08</span>
+                                            <p>Số Bản Mệnh</p>
+                                        </div>
+                                        <div class="horo-num-box">
+                                            <span id="horo-num-2">68</span>
+                                            <p>Số Tương Sinh</p>
+                                        </div>
+                                    </div>
+                                    <p class="horo-desc" id="horo-desc-text">Bạn thuộc cung Ma Kết, quẻ mệnh chấn âm tương phối sinh đại lộc cát. Số may mắn thích hợp đi kèm đầu 6 hoặc đuôi 8.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 XSMB AI Predictor. Mọi quyền được bảo lưu.</p>
+        <p class="footer-disclaimer">Hệ thống được thiết kế hoàn toàn vì mục đích khoa học dữ liệu, nghiên cứu xác suất thống kê và giải trí. Không chịu trách nhiệm cho bất kỳ hành vi cá cược trực tiếp hay gián tiếp nào.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
